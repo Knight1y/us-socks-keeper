@@ -1247,11 +1247,15 @@ async function tick(isFirst = false) {
   }
 
   consecutiveFails++;
-  log(
-    `异常(${consecutiveFails}/${FAIL_THRESHOLD}) | 前置=${curFront || '无'}(${frontDelay ?? 'TIMEOUT'}ms) | 出口=${targetExit}(${exitDelay ?? 'TIMEOUT'}ms)`
-  );
+  if (!curFront) {
+    log(`检测到前置为空 | 出口=${targetExit}(${exitDelay ?? 'TIMEOUT'}ms)，立即测速补挂`);
+  } else {
+    log(
+      `异常(${consecutiveFails}/${FAIL_THRESHOLD}) | 前置=${curFront}(${frontDelay ?? 'TIMEOUT'}ms) | 出口=${targetExit}(${exitDelay ?? 'TIMEOUT'}ms)`
+    );
+  }
 
-  if (consecutiveFails < FAIL_THRESHOLD && !ONCE) return;
+  if (curFront && consecutiveFails < FAIL_THRESHOLD && !ONCE) return;
 
   if (frontNodes.length === 0) {
     log(`ERROR 当前前置地区(${frontRegion})没有备选节点，无法自动切换`);
