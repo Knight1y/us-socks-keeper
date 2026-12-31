@@ -1,0 +1,11 @@
+# Runtime & machine-specific state (do not commit or share)
+config.json
+ui-state.json
+keeper.pid
+keeper.log
+*.bak
+*.tmp
+dist/
+
+# Internal workspace ledger (keep local only)
+WORKSPACE.md
